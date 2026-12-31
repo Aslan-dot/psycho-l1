@@ -1,0 +1,22 @@
+(()=>{
+const LEX={'conditionnement classique':'Apprentissage par association : un signal neutre finit par déclencher une réaction (Pavlov).','conditionnement opérant':'Apprentissage par les conséquences : un comportement suivi d’un renforcement devient plus fréquent (Skinner).','inconscient':'Chez Freud, contenus psychiques hors de la conscience qui influencent les conduites.','refoulement':'Mécanisme de défense qui maintient hors de la conscience une représentation gênante.','transfert':'En psychanalyse, report sur le thérapeute de sentiments liés à des figures passées.','cognition':'Ensemble des processus de connaissance : perception, mémoire, langage, raisonnement.','mémoire de travail':'Système qui garde et manipule quelques informations pendant une courte durée.','béhaviorisme':'Courant qui étudie les comportements observables plutôt que la vie mentale.','psychopathologie':'Étude des troubles psychiques.','névrose':'Terme surtout psychanalytique : souffrance psychique sans perte du contact avec la réalité.','psychose':'Trouble avec altération du contact avec la réalité (délires, hallucinations).','variable indépendante':'Ce que l’expérimentateur fait varier.','variable dépendante':'Ce que l’on mesure pour voir l’effet.','écart type':'Mesure de la dispersion des valeurs autour de la moyenne.'};
+self.LEX=LEX;
+const S=[...document.querySelectorAll('section[data-n]')],norm=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const el=(t,p,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;p.append(e);return e};
+el('style',document.head,'.mot{background:#ffd66655;border-bottom:2px dotted currentColor;cursor:help}.bulle{position:fixed;left:12px;right:12px;bottom:80px;max-width:420px;margin:auto;z-index:100;padding:16px;border-radius:18px;background:#14213d;color:#fff;box-shadow:0 8px 30px #0006;animation:pop .25s}@keyframes pop{from{transform:translateY(20px);opacity:0}}#loupe{position:fixed;right:16px;bottom:16px;z-index:90;font-size:24px;border-radius:99px;padding:12px 16px}dialog{width:min(600px,94vw);max-height:80vh;border-radius:20px;background:var(--bg);color:var(--ink)}dialog input{width:100%}dialog button{display:block;width:100%;text-align:left;margin:6px 0}');
+let bulle;const fermer=()=>bulle?.remove();
+function definir(m){fermer();bulle=el('div',document.body,'','bulle');el('b',bulle,m);el('div',bulle,LEX[m])}
+const re=new RegExp('(?<![\\p{L}])('+Object.keys(LEX).join('|')+')(?![\\p{L}])','iu');
+S.forEach(s=>{const vus=new Set(),w=document.createTreeWalker(s,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);
+for(const n of L){if(n.parentElement.closest('button,summary,a,input,textarea,select,option,script,style,svg,.opts'))continue;const x=n.data.match(re);if(!x)continue;const k=x[1].toLowerCase();if(vus.has(k))continue;vus.add(k);const fin=n.splitText(x.index),apres=fin.splitText(x[1].length),sp=document.createElement('span');sp.className='mot';sp.tabIndex=0;sp.textContent=fin.data;sp.onclick=sp.onfocus=sp.onmouseenter=()=>definir(k);fin.replaceWith(sp)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.mot,.bulle'))fermer()});
+const dl=el('dialog',document.body),q=el('input',dl,'','pg-in'),res=el('div',dl);q.placeholder='Chercher un cours, un auteur, un mot…';el('button',dl,'Fermer').onclick=()=>dl.close();
+function aller(i,c){dl.close();document.body.classList.remove('accueil');const h=document.getElementById('home');if(h)h.hidden=true;document.querySelector('nav').children[i].click();for(let p=c;p&&p!==S[i];p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;setTimeout(()=>c.scrollIntoView({block:'center'}),300)}
+q.oninput=()=>{res.textContent='';const t=norm(q.value.trim());if(t.length<2)return;let n=0;
+for(const [m,d] of Object.entries(LEX))if(norm(m).includes(t)){el('b',el('p',res,''),'📖 '+m);el('div',res,d)}
+S.forEach((s,i)=>s.querySelectorAll('h2,h3,summary,p,li,td').forEach(c=>{const x=c.textContent,p=norm(x).indexOf(t);if(n<30&&p>=0){n++;el('button',res,s.dataset.n+' — …'+x.slice(Math.max(0,p-30),p+70)+'…').onclick=()=>aller(i,c)}}));
+if(!res.childNodes.length)el('p',res,'Aucun résultat.')};
+const ouvrir=()=>{fermer();dl.open||dl.showModal();q.focus()};
+const b=el('button',document.body,'🔍');b.id='loupe';b.setAttribute('aria-label','Rechercher');b.onclick=ouvrir;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ouvrir()}});
+})();
