@@ -800,6 +800,8 @@ section table{border-collapse:collapse;font-size:14px;min-width:100%}.tw{overflo
 <section data-n="Psycho-Labs" hidden><div id="labs-root"></div></section>
 <section data-n="Quiz Arcade" hidden><div id="arc-root"></div></section>
 <section data-n="Classement" hidden><div id="lb-root"></div></section>
+<section data-n="Ressources" hidden><div id="res-root"></div></section>
+<section data-n="Pause" hidden><div id="pause-root"></div></section>
 <section data-n="Lexique" hidden>
 <input id="search" placeholder="Cherche un mot : déni, biais..." aria-label="Chercher dans le lexique"><div id="lex"></div>
 </section>
@@ -1344,12 +1346,77 @@ button.tile:hover{transform:translateY(-2px);border-color:var(--acc)}
 .lbrow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:14px;margin:4px 0;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line)}.lbrow.me{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 14%,transparent)}.lbrow small{color:var(--mut);display:block}
 pre.sql{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b1226;color:#d6e2ff;padding:12px;border-radius:14px;max-height:260px;overflow:auto}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.fig.anim rect,.fig.anim circle,.fig.anim ellipse,.fig.anim text{opacity:1}}
+
+/* ===== v4 : ressources, pause & outils, animations ===== */
+section[data-n]:not([hidden]){animation:secIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes secIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes tileIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.bento>*{animation:tileIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.bento>*:nth-child(2){animation-delay:.05s}.bento>*:nth-child(3){animation-delay:.1s}.bento>*:nth-child(4){animation-delay:.15s}.bento>*:nth-child(5){animation-delay:.2s}.bento>*:nth-child(6){animation-delay:.25s}.bento>*:nth-child(7){animation-delay:.3s}.bento>*:nth-child(8){animation-delay:.35s}.bento>*:nth-child(9){animation-delay:.4s}.bento>*:nth-child(10){animation-delay:.45s}
+details[open]>*:not(summary){animation:tileIn .35s ease backwards}
+.tile,.mat,.rc{transition:transform .15s ease-out,box-shadow .2s,border-color .2s}
+.blob{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;opacity:.6;will-change:transform}
+.blob.b1{width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 34%,transparent),transparent 66%);animation:fl1 26s ease-in-out infinite alternate}
+.blob.b2{width:42vmax;height:42vmax;right:-16vmax;top:32vh;background:radial-gradient(circle,color-mix(in srgb,var(--hot) 30%,transparent),transparent 66%);animation:fl2 32s ease-in-out infinite alternate}
+.blob.b3{width:50vmax;height:50vmax;left:18vw;bottom:-22vmax;background:radial-gradient(circle,color-mix(in srgb,var(--ok) 24%,transparent),transparent 66%);animation:fl3 38s ease-in-out infinite alternate}
+@keyframes fl1{to{transform:translate(14vmax,10vmax) scale(1.15)}}@keyframes fl2{to{transform:translate(-12vmax,-14vmax) scale(1.2)}}@keyframes fl3{to{transform:translate(-10vmax,-8vmax) scale(1.1)}}
+#spb{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),var(--hot));z-index:90;pointer-events:none}
+#upb{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;font-weight:800;z-index:59;border:0;color:var(--ink);background:conic-gradient(var(--acc) calc(var(--p,0)*1%),var(--line) 0);opacity:0;pointer-events:none;transform:scale(.6);transition:opacity .2s,transform .2s}
+#upb::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--card);z-index:-1}
+#upb.show{opacity:1;pointer-events:auto;transform:none}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+#ambpill{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;padding:10px 14px;border-radius:99px;background:var(--ink);color:var(--bg);border:0;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)}#ambpill[hidden]{display:none}
+/* ressources */
+.resprog{margin:8px 0 4px}.resprog .prog{height:8px;margin-bottom:4px}
+.resctl{margin:8px 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button.chip{padding:6px 12px;border-radius:99px;font-size:13px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink)}button.chip.on{background:var(--ink);color:var(--bg)}
+.rsrow{display:flex;gap:8px}.rsrow input{flex:1;min-width:0;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.reslist{display:grid;gap:10px;margin-top:10px}
+.rc{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:14px;animation:tileIn .4s backwards}
+.rc.hi{outline:3px solid var(--hot);box-shadow:0 0 0 7px color-mix(in srgb,var(--hot) 25%,transparent)}
+.rch{display:flex;gap:10px;align-items:center}.rci{font-size:28px}.rch>div{flex:1;min-width:0}.rch b{display:block;overflow-wrap:anywhere}
+button.fav{font-size:22px;background:none;border:0;padding:4px 8px;color:var(--hot)}button.fav.pop{animation:pop .4s}
+.rc p{margin:8px 0}.rcf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rc a.go{display:inline-block;padding:8px 14px;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
+.seen{font-size:13px;color:var(--ok)}
+.rchk{margin-top:18px;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px}.rchk .prog{height:8px;margin:6px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;cursor:pointer}.ck input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.fcnt{font-weight:700}.fgrp details{margin:8px 0}.fk{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}.fk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--acc)}.fk b{display:block}.fk em{display:block;font-style:normal;color:var(--mut);font-size:14px}
+button:disabled{opacity:.45}
+#printzone{display:none}
+@media print{body>*:not(#printzone){display:none!important}body{background:#fff!important}#printzone{display:block!important;color:#000;background:#fff;font:11.5pt/1.5 system-ui,Arial,sans-serif;padding:0}#printzone h1{font-size:20pt;margin:0 0 2pt}#printzone .pm{color:#555;margin:0 0 14pt;font-size:10pt}#printzone h2{font-size:14pt;margin:14pt 0 5pt;border-bottom:1.5pt solid #000;padding-bottom:2pt;break-after:avoid}#printzone ul{margin:0;padding-left:16pt}#printzone li{margin:0 0 5pt;break-inside:avoid}}
+/* pause */
+.brw{display:grid;place-items:center;height:280px}
+.brc{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--acc) 65%,#fff),var(--acc));color:#fff;font-weight:800;box-shadow:0 0 0 14px color-mix(in srgb,var(--acc) 18%,transparent),0 0 60px color-mix(in srgb,var(--acc) 50%,transparent)}
+.brt{text-align:center;font-size:15px;padding:0 8px}
+.pomw{position:relative;width:220px;height:220px;margin:14px auto}.pomw svg{width:100%;height:100%}.pbg{fill:none;stroke:var(--line);stroke-width:8}.pfg{fill:none;stroke:var(--acc);stroke-width:8;stroke-linecap:round;stroke-dashoffset:339.3;transition:stroke-dashoffset .5s linear}
+.pmo{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:14px;color:var(--mut)}.ptm{position:absolute;left:0;right:0;top:88px;text-align:center;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.memhd{display:flex;justify-content:space-between;margin:12px 0;font-weight:700}.memg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.mcard{perspective:600px;padding:0;border:0;background:none;height:92px;min-width:0}
+.mcard .min{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.on .min,.mcard.ok .min{transform:rotateY(180deg)}
+.mcard .mf,.mcard .mb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;padding:6px;text-align:center}
+.mcard .mf{background:linear-gradient(135deg,var(--acc),var(--hot));color:#fff;font-size:26px;font-weight:800}
+.mcard .mb{transform:rotateY(180deg);background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:11.5px;line-height:1.25;overflow:hidden}
+.mcard .mb.t{font-weight:800;font-size:14px}.mcard.ok .mb{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.whw{position:relative;width:min(320px,86vw);margin:16px auto}.whl{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 10px 40px rgba(0,0,0,.25)}.whl svg{width:100%;height:100%;display:block}
+.whp{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.whr{min-height:96px;text-align:center;margin:10px 0}.whr b{display:block;font-size:20px}.whe{font-size:44px}
+.ambg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button.amb{padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;text-align:center}button.amb.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent);animation:pls 2.4s ease-in-out infinite}
+@keyframes pls{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 12%,transparent)}}
+.amb .ic{font-size:32px;display:block}.vol{display:flex;gap:10px;align-items:center;margin-top:14px}.vol input{flex:1}
+.flip{display:block;width:100%;padding:0;border:0;background:none;perspective:900px;height:210px;margin-top:8px}.fin{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}.flip.on .fin{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center}
+.ff{background:linear-gradient(135deg,var(--acc),var(--hot));color:#fff}.ff b{font-size:26px}.fb{transform:rotateY(180deg);background:var(--card);color:var(--ink);border:2px solid var(--acc);font-size:16px;line-height:1.4}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.blob{display:none}}
 </style>
 <script>
 (()=>{
 "use strict";
 /* ============ CONFIG SUPABASE : colle ton URL et ta clé "anon public" entre les guillemets ============ */
-const SUPA={url:"",key:""};
+const SUPA={url:"https://ovjitnxfpdjsindxuedj.supabase.co",key:"sb_publishable_3OCm_be0izG-t4as65LrBA_KzZSX2K8"};
 /* ======================================================================================================= */
 const LEXI=L;
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1361,7 +1428,7 @@ const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return day(d)};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const main=document.querySelector("main"),SEC=$$("section[data-n]"),NAV=[...document.querySelector("nav").children],HEAD=document.querySelector("header");
 const idxOf=n=>SEC.findIndex(s=>s.dataset.n===n);
-const ICON={"Débouchés":"💼","Études":"🎓","Mon orientation":"🧭","Psychopathologie":"🫂","Psychologie générale":"🧠","Statistiques descriptives":"📊","Psychologie clinique":"🛋️","Sociologie":"🌍","Anglais":"🇬🇧","English Lab":"🎧","English Avancé":"🗣️","Expériences":"🧪","Psycho-Labs":"🧫","Quiz Arcade":"🎮","Classement":"🏆","💜 Soutenir":"💜","Lexique":"📖","Flashcards":"🃏","Quiz":"❓"};
+const ICON={"Débouchés":"💼","Études":"🎓","Mon orientation":"🧭","Psychopathologie":"🫂","Psychologie générale":"🧠","Statistiques descriptives":"📊","Psychologie clinique":"🛋️","Sociologie":"🌍","Anglais":"🇬🇧","English Lab":"🎧","English Avancé":"🗣️","Expériences":"🧪","Psycho-Labs":"🧫","Quiz Arcade":"🎮","Classement":"🏆","Ressources":"📚","Pause":"🌿","💜 Soutenir":"💜","Lexique":"📖","Flashcards":"🃏","Quiz":"❓"};
 const ic=n=>ICON[n]||"📘";
 let E={xp:0,lu:{},vu:{},der:null,q:{},n:[],suivi:{},streak:0,last:"",quests:null,labs:{},best:0,theme:"auto",games:0,tok:"",pseudo:"",groupe:"",joined:false,nom:"",bestCombo:0};
 try{const o=JSON.parse(localStorage.getItem("psy3")||"null");if(o)Object.assign(E,o);else{const p=JSON.parse(localStorage.getItem("psy2")||"null");if(p){E.xp=p.pts||0;E.lu=p.lu||{};E.vu=p.vu||{};E.der=p.der;E.q=p.q||{};E.n=p.n||[];E.suivi=p.suivi||{};E.nom=p.nom||""}}}catch(e){}
@@ -1427,6 +1494,8 @@ function accueil(){
  tl("🎮","Quiz Arcade","Chrono, combos, flammes",()=>ouvrirNom("Quiz Arcade"));
  tl("🏆","Classement","Top 50 des étudiants",()=>ouvrirNom("Classement"));
  tl("🧫","Psycho-Labs","Stroop, empan, Pavlov…",()=>ouvrirNom("Psycho-Labs"));
+ tl("📚","Ressources","Vidéos, livres, fiches à imprimer",()=>ouvrirNom("Ressources"));
+ tl("🌿","Pause","Respirer, Pomodoro, jeux, roue",()=>ouvrirNom("Pause"));
  tl("📖","Lexique","Mots-clés du cours",()=>ouvrirNom("Lexique"));
  /* maîtrise */
  const ms=el("div",bn,"","tile w2");el("h3",ms,"📈 Ma maîtrise par matière");let any=0;
@@ -1435,7 +1504,7 @@ function accueil(){
  if(!any)el("p",ms,"Ouvre une fiche ou fais un quiz pour voir ta maîtrise ici.","mut");
  /* matières */
  el("h2",home,"Mes matières");const g=el("div",home,"","bento");
- SEC.forEach((s,i)=>{const n=s.dataset.n;if(["Psycho-Labs","Quiz Arcade","Classement"].includes(n))return;const c=el("button",g,"","mat");c.style.setProperty("--h",HUE[i%HUE.length]);c.style.animationDelay=i*.04+"s";el("span",c,ic(n),"ic");el("b",c,n);
+ SEC.forEach((s,i)=>{const n=s.dataset.n;if(["Psycho-Labs","Quiz Arcade","Classement","Ressources","Pause"].includes(n))return;const c=el("button",g,"","mat");c.style.setProperty("--h",HUE[i%HUE.length]);c.style.animationDelay=i*.04+"s";el("span",c,ic(n),"ic");el("b",c,n);
   const f=FI[i],rd=f.filter((d,k)=>E.lu[i+"-"+k]).length,tot=f.length||1,v=f.length?rd:(E.vu[i]?1:0);el("i",el("span",c,"","jauge")).style.width=v/tot*100+"%";el("small",c,f.length?rd+" / "+f.length+" fiches lues":(v?"Déjà visité":"À découvrir"));c.onclick=()=>ouvrir(i)});
  /* révision espacée */
  el("h2",home,"À revoir");const J=864e5,dus=Object.entries(E.lu).filter(([k,o])=>o.e<3&&Date.now()-o.t>=[1,3,7][o.e]*J);let sh_=0;
@@ -1456,7 +1525,7 @@ SEC.forEach((s,i)=>{if(s.querySelector(".banniere"))return;const h=el("div",null
 /* fiches : XP à la première ouverture */
 document.addEventListener("toggle",e=>{const d=e.target;if(!d.open||d.tagName!=="DETAILS")return;const s=d.closest("section[data-n]");if(!s)return;const i=SEC.indexOf(s),k=FI[i].indexOf(d);if(k>=0&&!E.lu[i+"-"+k]){E.lu[i+"-"+k]={t:Date.now(),e:0};save();addXP(10);evt("fiche")}},true);
 /* suivi manuel des leçons */
-SEC.forEach((s,i)=>{if(["Psycho-Labs","Quiz Arcade","Classement"].includes(s.dataset.n))return;FI[i].filter(d=>!d.classList.contains("full")&&!d.classList.contains("deep")&&!d.classList.contains("ans")).forEach((d,k)=>{const id=i+"-"+k,b=el("button",d,"","suivi");b.style.marginTop="12px";const t=()=>b.textContent=E.suivi[id]?"✅ Leçon suivie":"☐ J’ai suivi cette leçon";t();b.onclick=()=>{E.suivi[id]=!E.suivi[id];if(E.suivi[id]){confetti(60,.5,.7);addXP(10)}else{E.xp=Math.max(0,E.xp-10);save();chipUpdate()}save();t()}})});
+SEC.forEach((s,i)=>{if(["Psycho-Labs","Quiz Arcade","Classement","Ressources","Pause"].includes(s.dataset.n))return;FI[i].filter(d=>!d.classList.contains("full")&&!d.classList.contains("deep")&&!d.classList.contains("ans")).forEach((d,k)=>{const id=i+"-"+k,b=el("button",d,"","suivi");b.style.marginTop="12px";const t=()=>b.textContent=E.suivi[id]?"✅ Leçon suivie":"☐ J’ai suivi cette leçon";t();b.onclick=()=>{E.suivi[id]=!E.suivi[id];if(E.suivi[id]){confetti(60,.5,.7);addXP(10)}else{E.xp=Math.max(0,E.xp-10);save();chipUpdate()}save();t()}})});
 /* statistiques de quiz (anciens quiz et séries) */
 function qstat(sec,ok){const n=sec.dataset.n;if(n==="Quiz Arcade")return;const q=E.q[n]||(E.q[n]=[0,0]);q[1]++;if(ok){q[0]++;evt("good");addXP(2,true)}save()}
 document.addEventListener("click",e=>{const b=e.target.closest("button"),s=b&&b.closest("section[data-n]");if(!s)return;setTimeout(()=>{if(b.classList.contains("ok"))qstat(s,true);else if(b.classList.contains("ko"))qstat(s,false)})},true);
@@ -1668,7 +1737,7 @@ grant execute on function public.submit_score(text,text,int,int,text) to anon;
 `;
 const GROUPES=["L1 Psycho - Groupe A","L1 Psycho - Groupe B","L1 Psycho - Groupe C","L1 Psycho - Groupe D","Autre"];
 const cfg=()=>!!(SUPA.url&&SUPA.key);
-const hd=()=>({apikey:SUPA.key,Authorization:"Bearer "+SUPA.key,"Content-Type":"application/json"});
+const hd=()=>{const h={apikey:SUPA.key,"Content-Type":"application/json"};if(/^eyJ/.test(SUPA.key))h.Authorization="Bearer "+SUPA.key;return h};
 async function rpcScore(){if(!E.tok){const a=new Uint8Array(16);crypto.getRandomValues(a);E.tok=[...a].map(x=>x.toString(16).padStart(2,"0")).join("");save()}
  const r=await fetch(SUPA.url.replace(/\/$/,"")+"/rest/v1/rpc/submit_score",{method:"POST",headers:hd(),body:JSON.stringify({p_pseudo:E.pseudo,p_groupe:E.groupe,p_xp:E.xp,p_streak:streakNow(),p_token:E.tok})});
  if(!r.ok)throw new Error("http "+r.status);return (await r.json());}
@@ -1683,7 +1752,8 @@ let lbRender=null;
    el("pre",d,SQL,"sql");const b=el("button",d,"📋 Copier le SQL","p");b.onclick=async()=>{try{await navigator.clipboard.writeText(SQL);b.textContent="Copié ✓"}catch(e){b.textContent="Copie impossible : sélectionne le texte à la main"}};
    el("p",root,"En attendant, tu progresses quand même : "+E.xp+" XP, niveau "+lvl(E.xp)+".","mut");return}
   if(!E.joined){el("p",root,"Choisis un pseudo unique et ton groupe pour entrer dans le classement. Pas de compte Google, pas d’e-mail.","mut");const f=el("div",root,"","box");const p=el("input",f,"","pg-in");p.placeholder="Pseudo (2 à 20 caractères)";p.maxLength=20;p.value=E.pseudo||E.nom||"";const g=el("select",f);g.style.cssText="width:100%;padding:12px;border-radius:14px;margin:8px 0;font:inherit";GROUPES.forEach(x=>el("option",g,x));const m=el("p",f,"","mut");
-   el("button",f,"Entrer dans le classement","p").onclick=async()=>{const ps=p.value.trim();if(ps.length<2){m.textContent="Pseudo trop court.";return}E.pseudo=ps;E.groupe=g.value;m.textContent="Connexion…";try{const r=await rpcScore();if(r==="ok"){E.joined=true;save();lbRender()}else if(r==="pris")m.textContent="Ce pseudo est déjà pris, choisis-en un autre.";else m.textContent="Pseudo invalide."}catch(e){m.textContent="Impossible de joindre le classement. Réessaie plus tard."}};return}
+   el("button",f,"Entrer dans le classement","p").onclick=async()=>{const ps=p.value.trim();if(ps.length<2){m.textContent="Pseudo trop court.";return}E.pseudo=ps;E.groupe=g.value;m.textContent="Connexion…";try{const r=await rpcScore();if(r==="ok"){E.joined=true;save();lbRender()}else if(r==="pris")m.textContent="Ce pseudo est déjà pris, choisis-en un autre.";else m.textContent="Pseudo invalide."}catch(e){m.textContent="Impossible de joindre le classement. Réessaie plus tard."}};
+   const pv=el("p",root,"Aperçu du Top 10 :","mut");try{const T=await topList();pv.textContent=T.length?"Aperçu du Top 10 :":"Personne dans le classement pour l’instant : sois le premier !";T.slice(0,10).forEach((u,i)=>{const r=el("div",root,"","lbrow");el("b",r,"#"+(i+1));const d=el("div",r);el("span",d,u.pseudo);el("small",d,u.groupe);el("b",r,u.xp+" XP")})}catch(e){pv.textContent=""}return}
   const st=el("p",root,"Chargement du Top 50…","mut");let L2;try{await rpcScore();L2=await topList()}catch(e){st.textContent="Impossible de charger le classement pour le moment.";return}
   st.textContent="Mise à jour automatique toutes les 10 secondes · Tu es "+E.pseudo+" ("+E.groupe+")";
   const pod=el("div",root,"","podium");[1,0,2].forEach(k=>{const u=L2[k];if(!u){el("div",pod);return}const d=el("div",pod,"","pod p"+(k+1));d.style.animationDelay=(k===0?.3:k===1?0:.15)+"s";el("span",d,["👑","🥈","🥉"][k],"cr");el("b",d,u.pseudo);el("small",d,u.xp+" XP");el("small",d,(u.streak>0?"🔥 "+u.streak:"")+" "+u.groupe.replace("L1 Psycho - ",""))});
@@ -1692,6 +1762,244 @@ let lbRender=null;
   const a=el("a",root,"📲 Défier un pote sur WhatsApp","wa");a.href=waLink("🔥 Je suis "+(mi>=0?"#"+(mi+1):"en route")+" au classement Psycho L1 avec "+E.xp+" XP (niveau "+lvl(E.xp)+") ! Tu peux me battre ?");a.target="_blank";a.rel="noopener";
   const poll=()=>{if(!secEl.hidden&&!document.hidden)lbRender();else timer=setTimeout(poll,10000)};timer=setTimeout(poll,10000)};
  NAV[idxOf("Classement")].addEventListener("click",()=>setTimeout(lbRender,50));lbRender()})();
+
+/* ====== Ressources : vidéos, livres, recherche, podcasts, détente, fiches imprimables ====== */
+(()=>{const root=document.getElementById("res-root");if(!root)return;
+E.fav=E.fav||{};E.resv=E.resv||{};E.chk=E.chk||{};
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const gg=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+/* [id, onglet, matières, icône, titre, description, lien, d=lien direct / s=recherche, langue] */
+const R=[
+["ccpsy","v",["psy","patho","socio"],"🎞️","Crash Course Psychology","40 épisodes courts (environ 10 min) : cerveau, mémoire, apprentissage, troubles, psychologie sociale. Un bon fil rouge pour le cours de psychologie générale.","https://thecrashcourse.com/topic/psychology/","d","EN · sous-titres traduisibles"],
+["ccstats","v",["stats"],"📈","Crash Course Statistics","Statistiques expliquées avec des exemples simples : moyenne, dispersion, corrélation, échantillonnage.",yt("Crash Course Statistics"),"s","EN"],
+["khan","v",["stats"],"🧮","Khan Academy en français","Cours et exercices gratuits : choisis « Statistiques et probabilités » (moyenne, médiane, écart type, diagrammes).","https://fr.khanacademy.org/","d","FR"],
+["statquest","v",["stats"],"🎯","StatQuest","Les statistiques pas à pas, en dessins et sans jargon inutile.",yt("StatQuest statistics fundamentals"),"s","EN"],
+["teded","v",["psy"],"💡","TED-Ed · psychologie","De courtes leçons animées sur l’esprit humain, avec sous-titres.","https://ed.ted.com/lessons?category=psychology","d","EN · sous-titres FR"],
+["psylab","v",["patho"],"🎬","Le PsyLab","Explique la psychiatrie et la psychologie à travers le cinéma, les séries et les jeux vidéo.",yt("Le PsyLab psychiatrie chaîne"),"s","FR"],
+["teb","v",["psy"],"🧐","La Tronche en Biais","Esprit critique, biais cognitifs et méthode scientifique, avec humour.",yt("La Tronche en Biais"),"s","FR"],
+["milgram","v",["psy","socio"],"⚡","Expérience de Milgram","L’obéissance à l’autorité : la célèbre expérience en vidéo.",yt("expérience de Milgram obéissance à l'autorité"),"s","FR / EN"],
+["asch","v",["psy","socio"],"👥","Expérience d’Asch","Le conformisme : pourquoi on suit le groupe même quand il a tort.",yt("expérience d'Asch conformisme"),"s","FR / EN"],
+["bobo","v",["psy"],"🪀","Bandura et la poupée Bobo","L’apprentissage par observation, filmé.",yt("Bandura poupée Bobo expérience"),"s","FR / EN"],
+["harlow","v",["psy","patho"],"🐒","Harlow et l’attachement","Les expériences sur les jeunes singes et la théorie de l’attachement.",yt("Harlow singes attachement expérience"),"s","FR / EN"],
+["durk","v",["socio"],"🌍","Durkheim et le suicide","Le fait social et l’étude du suicide, expliqués simplement.",yt("Durkheim le suicide expliqué sociologie"),"s","FR"],
+["bourdieu","v",["socio"],"🏛️","Bourdieu : habitus, capitaux","Les notions de Bourdieu expliquées avec des exemples.",yt("Bourdieu habitus capital culturel expliqué"),"s","FR"],
+["bbc","v",["eng"],"🇬🇧","BBC Learning English","Vidéos, audios et exercices gratuits pour progresser en anglais.","https://www.bbc.co.uk/learningenglish","d","EN"],
+
+["openpsy","l",["psy","patho"],"📘","OpenStax Psychology 2e","Un manuel universitaire complet en accès libre (web ou PDF), sous licence CC BY. En anglais, très illustré.","https://openstax.org/books/psychology-2e/pages/preface","d","EN · gratuit"],
+["openstats","l",["stats"],"📗","OpenStax : manuels de maths et de statistiques","Choisis « Introductory Statistics » dans la liste : un manuel de statistiques libre, avec exercices.","https://openstax.org/subjects","d","EN · gratuit"],
+["noba","l",["psy","socio"],"📙","Noba Project","Des chapitres de psychologie écrits par des chercheurs, gratuits.","https://nobaproject.com/","d","EN · gratuit"],
+["uqac","l",["socio","psy"],"🏺","Les Classiques des sciences sociales","Bibliothèque numérique francophone : Durkheim, Mauss et d’autres classiques du domaine public, en lecture gratuite.","https://classiques.uqac.ca/","d","FR · gratuit"],
+["otl","l",["psy","stats","socio"],"📚","Open Textbook Library","Un catalogue de manuels universitaires gratuits, classés par matière.","https://open.umn.edu/opentextbooks/","d","EN · gratuit"],
+["oebooks","l",["socio","psy"],"📖","OpenEdition Books","Livres de sciences humaines et sociales, dont beaucoup en accès libre.","https://books.openedition.org/","d","FR"],
+
+["scholar","r",["rech"],"🎓","Google Scholar","Pour trouver des articles scientifiques. Le bouton « Citer » te donne la référence toute prête.","https://scholar.google.com/","d","FR / EN"],
+["hal","r",["rech"],"🗄️","HAL","Archive ouverte française : articles et thèses souvent accessibles gratuitement.","https://hal.science/","d","FR"],
+["persee","r",["rech","socio","psy"],"🏛️","Persée","Revues scientifiques francophones numérisées, en accès libre.","https://www.persee.fr/","d","FR"],
+["cairn","r",["rech"],"📰","Cairn.info","Revues de sciences humaines en français. Une partie des articles est gratuite.","https://www.cairn.info/","d","FR"],
+["zotero","r",["rech"],"🗂️","Zotero","Gestionnaire de références gratuit : il enregistre tes sources et fabrique ta bibliographie.","https://www.zotero.org/","d","FR / EN"],
+["jamovi","r",["stats"],"🧮","jamovi","Logiciel de statistiques gratuit et simple : pour refaire tes calculs et tes graphiques sur ordinateur.","https://www.jamovi.org/","d","EN"],
+["jasp","r",["stats"],"📊","JASP","Autre logiciel de statistiques gratuit, facile à prendre en main.","https://jasp-stats.org/","d","EN"],
+["anki","r",["rech"],"🃏","Anki","Application de flashcards à répétition espacée, pratique pour retenir le lexique.","https://apps.ankiweb.net/","d","FR / EN"],
+
+["neuro","p",["psy"],"🧠","Neurosapiens","Le fonctionnement du cerveau, un épisode sur deux, en français.","https://podcasts.apple.com/fr/podcast/id1530791118","d","FR"],
+["pourtous","p",["psy"],"🎙️","La psychologie pour tous","Un podcast francophone de vulgarisation en psychologie.",gg("La psychologie pour tous podcast Carole Pillet"),"s","FR"],
+["msav","p",["psy","rech"],"🔬","Milgram de savoirs","La psychologie scientifique, avec des rencontres de chercheurs.",gg("Milgram de savoirs podcast psychologie scientifique"),"s","FR"],
+["atelier","p",["patho"],"🛋️","L’Atelier Psy","Vulgarisation de la psychothérapie et de la psychologie.",gg("L'Atelier Psy podcast"),"s","FR"],
+["pbe","p",["psy"],"🌿","Psychologie et Bien-être","Le podcast du site Psychologue.net.",gg("Psychologie et Bien-être podcast Psychologue.net"),"s","FR"],
+["sop","p",["psy","eng"],"🇺🇸","Speaking of Psychology","Le podcast de l’American Psychological Association : de la psychologie et de l’anglais en même temps.",gg("Speaking of Psychology APA podcast"),"s","EN"],
+["psypod","p",["psy","eng"],"🎧","The Psychology Podcast","Entretiens avec des chercheurs (Scott Barry Kaufman).",gg("The Psychology Podcast Scott Barry Kaufman"),"s","EN"],
+
+["will","d",["patho"],"🎬","Will Hunting (1997)","Relation d’aide, résistance au changement, alliance thérapeutique. Bon point de départ pour en discuter en groupe.",yt("Will Hunting bande annonce"),"s","Film"],
+["beautiful","d",["patho"],"🎬","Un homme d’exception (2001)","Un portrait romancé de la schizophrénie : utile pour discuter de ce que le cinéma simplifie.",yt("Un homme d'exception bande annonce"),"s","Film"],
+["insideout","d",["psy"],"🎬","Vice-versa (2015)","Les émotions et la mémoire racontées en film d’animation.",yt("Vice-versa Pixar bande annonce"),"s","Film"],
+["experimenter","d",["psy","socio"],"🎬","Experimenter (2015)","Retrace l’expérience de Milgram et ses débats éthiques.",yt("Experimenter 2015 Milgram bande annonce"),"s","Film"],
+["discours","d",["patho"],"🎬","Le Discours d’un roi (2010)","Bégaiement, confiance en soi et relation avec un thérapeute peu conventionnel.",yt("Le Discours d'un roi bande annonce"),"s","Film"],
+["intreat","d",["patho"],"📺","En analyse (In Treatment)","Une série centrée sur des séances de thérapie : pour observer le cadre et l’écoute.",yt("En analyse In Treatment série bande annonce"),"s","Série"]
+];
+const TABS=[["v","🎬 Vidéos"],["l","📚 Livres & cours"],["r","🔎 Recherche & outils"],["p","🎧 Podcasts"],["d","🍿 Détente"],["f","🖨️ Fiches"]];
+const MAT=[["all","Tout"],["fav","⭐ Favoris"],["psy","Psychologie"],["patho","Clinique"],["stats","Statistiques"],["socio","Sociologie"],["eng","Anglais"],["rech","Recherche"]];
+el("h2",root,"📚 Ressources");
+el("p",root,"Des vidéos, des livres gratuits, des podcasts et des fiches à imprimer pour aller plus loin que le cours. Chaque ressource explorée rapporte 5 XP, une seule fois.","mut");
+const prog=el("div",root,"","resprog"),pbar=el("div",prog,"","prog"),pi=el("i",pbar),ptxt=el("small",prog,"","mut");
+const tabs=el("div",root,"","tabs"),box=el("div",root,"","resbox");
+let tab="v",mat="all",qs="";
+const links=R.filter(r=>r[1]!=="f");
+function upd(){const n=links.filter(r=>E.resv[r[0]]).length;pi.style.width=Math.round(n/links.length*100)+"%";ptxt.textContent=n+" / "+links.length+" ressources explorées"}
+TABS.forEach(t=>{const b=el("button",tabs,t[1]);b.dataset.t=t[0];b.onclick=()=>{tab=t[0];$$("button",tabs).forEach(x=>x.classList.toggle("on",x===b));draw()}});
+function draw(){box.textContent="";upd();if(tab==="f")return fiches(box);
+ const ctl=el("div",box,"","resctl");const chips=el("div",ctl,"","chips");
+ MAT.forEach(m=>{const c=el("button",chips,m[1],"chip");c.classList.toggle("on",mat===m[0]);c.onclick=()=>{mat=m[0];draw()}});
+ const row=el("div",ctl,"","rsrow");const inp=el("input",row);inp.type="search";inp.placeholder="Filtrer cet onglet…";inp.value=qs;inp.setAttribute("aria-label","Filtrer");
+ const sur=el("button",row,"🎲 Surprends-moi","p");
+ if(tab==="d")el("p",box,"🎬 Les films et séries dramatisent : ils servent à discuter et à se poser des questions, pas de source pour tes examens.","note");
+ const list=el("div",box,"","reslist");
+ const items=R.filter(r=>r[1]===tab&&(mat==="all"||(mat==="fav"?E.fav[r[0]]:r[2].includes(mat)))&&(!qs||nrm(r[4]+" "+r[5]+" "+r[8]).includes(nrm(qs))));
+ if(!items.length)el("p",list,"Rien ici avec ce filtre. Essaie « Tout ».","mut");
+ items.forEach((r,i)=>card(r,list,i));
+ if(tab==="r")checklist(box);
+ let t0=0;inp.oninput=()=>{qs=inp.value;clearTimeout(t0);t0=setTimeout(()=>{const v=inp.selectionStart;draw();const n=$$("input[type=search]",box)[0];if(n){n.focus();try{n.setSelectionRange(v,v)}catch(e){}}},220)};
+ sur.onclick=()=>surprise(list)}
+function card(r,list,i){const c=el("div",list,"","rc");c.dataset.id=r[0];c.style.animationDelay=Math.min(i,10)*.04+"s";
+ const h=el("div",c,"","rch");el("span",h,r[3],"rci");const tt=el("div",h);el("b",tt,r[4]);el("small",tt,r[8],"mut");
+ const fv=el("button",h,E.fav[r[0]]?"★":"☆","fav");fv.title="Favori";fv.setAttribute("aria-label","Ajouter aux favoris");fv.onclick=()=>{E.fav[r[0]]=!E.fav[r[0]]||undefined;if(!E.fav[r[0]])delete E.fav[r[0]];save();fv.textContent=E.fav[r[0]]?"★":"☆";fv.classList.remove("pop");void fv.offsetWidth;fv.classList.add("pop");if(mat==="fav")setTimeout(draw,250)};
+ el("p",c,r[5]);
+ const f=el("div",c,"","rcf");const a=el("a",f,r[7]==="d"?"Ouvrir ↗":(r[1]==="d"?"Bande-annonce ↗":"Chercher ↗"),"go");a.href=r[6];a.target="_blank";a.rel="noopener noreferrer";
+ const seen=el("span",f,E.resv[r[0]]?"✅ Exploré":"","seen");
+ a.addEventListener("click",()=>{if(!E.resv[r[0]]){E.resv[r[0]]=1;save();addXP(5,true);toast("+5 XP · ressource explorée");seen.textContent="✅ Exploré";upd()}});
+ if(r[7]==="s"){el("small",c,"Ce lien ouvre une recherche : choisis le résultat qui te plaît.","mut")}}
+function surprise(list){const cs=$$(".rc",list);if(!cs.length)return;const un=cs.filter(c=>!E.resv[c.dataset.id]);const pool=un.length?un:cs,pick=pool[Math.random()*pool.length|0];
+ if(reduce){pick.scrollIntoView({block:"center"});pick.classList.add("flash");setTimeout(()=>pick.classList.remove("flash"),2000);return}
+ let k=0,n=10+cs.length;(function s(){cs.forEach(c=>c.classList.remove("hi"));const c=k>=n-1?pick:cs[k%cs.length];c.classList.add("hi");k++;if(k<n)setTimeout(s,50+k*7);else{c.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>c.classList.remove("hi"),1800);confetti(40,.5,.5)}})()}
+/* ---- checklist recherche ---- */
+function checklist(b){const I=["Écrire ma question en une phrase","Choisir 3 à 5 mots-clés (en français et en anglais)","Chercher sur Google Scholar, HAL, Persée ou Cairn","Lire d’abord le résumé et la conclusion","Vérifier l’auteur, la revue et la date","Noter chaque source dans Zotero (ou un carnet)","Faire un plan : introduction, 2 ou 3 parties, conclusion","Écrire avec mes propres mots, sans copier-coller","Citer mes sources dans le texte et en bibliographie","Me relire à voix haute, puis demander à un ami de relire"];
+ const w=el("div",b,"","rchk");el("h3",w,"✅ Checklist d’un dossier ou d’un exposé");const pg=el("div",w,"","prog"),pj=el("i",pg),tx=el("small",w,"","mut");
+ const up=()=>{const n=I.filter((_,i)=>E.chk[i]).length;pj.style.width=n/I.length*100+"%";tx.textContent=n+" / "+I.length+" étapes";if(n===I.length&&!E.chk.done){E.chk.done=1;save();addXP(20);confetti(120,.5,.4);toast("🎓 Dossier prêt à être rendu !")}};
+ I.forEach((t,i)=>{const l=el("label",w,"","ck");const c=el("input",l);c.type="checkbox";c.checked=!!E.chk[i];el("span",l,t);c.onchange=()=>{E.chk[i]=c.checked||undefined;if(!c.checked)delete E.chk[i];save();up()}});up();
+ el("p",w,"Astuce : un article scientifique suit souvent le plan introduction, méthode, résultats, discussion. Pour une première lecture, commence par le résumé et la discussion.","mut")}
+/* ---- fiches imprimables ---- */
+function extract(){const S=["Psychologie générale","Psychopathologie","Statistiques descriptives","Psychologie clinique","Sociologie"],out=[];
+ S.forEach(n=>{const sec=SEC[idxOf(n)];if(!sec)return;const it=[];$$(".ret",sec).forEach(r=>{const d=r.closest("details"),su=d&&d.querySelector(":scope>summary");const t=(r.textContent||"").replace(/^\s*🎯?\s*À retenir\s*:\s*/,"").trim();if(t)it.push({h:su?su.textContent.replace(/\s+/g," ").trim():"Cours",t})});if(it.length)out.push({n,it})});return out}
+function fiches(b){const D=extract();
+ el("h3",b,"🖨️ Mes fiches « À retenir »");el("p",b,"Coche ce que tu veux garder, puis imprime ou enregistre en PDF pour réviser sans écran. Les fiches viennent des cours du site.","mut");
+ if(!D.length){el("p",b,"Aucune fiche trouvée pour le moment.","mut");return}
+ const sel={};D.forEach(g=>g.it.forEach((_,i)=>{sel[g.n+"|"+i]=true}));
+ const cnt=el("p",b,"","fcnt");const bar=el("div",b,"","btnrow");const bp=el("button",bar,"🖨️ Imprimer / PDF","p"),bc=el("button",bar,"📋 Copier le texte"),ba=el("button",bar,"☑️ Tout cocher"),bn=el("button",bar,"⬜ Tout décocher");
+ const wrap=el("div",b,"","fgrp");
+ const count=()=>{const n=Object.values(sel).filter(Boolean).length;cnt.textContent=n+" fiche"+(n>1?"s":"")+" sélectionnée"+(n>1?"s":"");bp.disabled=bc.disabled=!n};
+ D.forEach(g=>{const d=el("details",wrap,"","fd");d.open=true;const su=el("summary",d,ic(g.n)+" "+g.n+" · "+g.it.length);
+  g.it.forEach((x,i)=>{const l=el("label",d,"","fk");const c=el("input",l);c.type="checkbox";c.checked=true;c.onchange=()=>{sel[g.n+"|"+i]=c.checked;count()};const s=el("span",l);el("b",s,x.h.replace(/^[^\p{L}\p{N}]+/u,""));el("em",s,x.t)})});
+ const all=v=>{$$("input[type=checkbox]",wrap).forEach(c=>{c.checked=v});Object.keys(sel).forEach(k=>sel[k]=v);count()};ba.onclick=()=>all(true);bn.onclick=()=>all(false);
+ const chosen=()=>D.map(g=>({n:g.n,it:g.it.filter((_,i)=>sel[g.n+"|"+i])})).filter(g=>g.it.length);
+ bp.onclick=()=>{let z=document.getElementById("printzone");if(!z){z=el("div",document.body);z.id="printzone"}z.textContent="";
+  el("h1",z,"Psycho L1 · Fiches à retenir");el("p",z,"Imprimé le "+new Date().toLocaleDateString("fr-FR"),"pm");
+  chosen().forEach(g=>{el("h2",z,g.n);const u=el("ul",z);g.it.forEach(x=>{const li=el("li",u);el("b",li,x.h.replace(/^[^\p{L}\p{N}]+/u,"")+" : ");li.append(document.createTextNode(x.t))})});
+  if(!E.fprint){E.fprint=1;save();addXP(10)}setTimeout(()=>window.print(),80)};
+ bc.onclick=async()=>{const txt=chosen().map(g=>g.n.toUpperCase()+"\n"+g.it.map(x=>"• "+x.h.replace(/^[^\p{L}\p{N}]+/u,"")+" : "+x.t).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(txt)}catch(e){const a=el("textarea",document.body);a.value=txt;a.select();try{document.execCommand("copy")}catch(_){}a.remove()}toast("📋 Fiches copiées")};
+ count()}
+NAV[idxOf("Ressources")].addEventListener("click",()=>setTimeout(()=>{if(tab==="f")draw()},30));
+$$("button",tabs)[0].click();
+window.__res={draw};
+})();
+
+/* ====== Pause & outils : respiration, Pomodoro, mémoire, roue, ambiance, mot du jour ====== */
+(()=>{const root=document.getElementById("pause-root");if(!root)return;
+E.pause=E.pause||{};E.pom=E.pom||0;
+function cap(k,max){const t=day();if(!E.pause[k]||E.pause[k].d!==t)E.pause[k]={d:t,n:0};if(E.pause[k].n>=max)return false;E.pause[k].n++;save();return true}
+el("h2",root,"🌿 Pause & outils");
+el("p",root,"Étudier, c’est aussi savoir s’arrêter. Respire, lance un Pomodoro, joue avec le lexique, laisse la roue choisir ta prochaine révision.","mut");
+const tabs=el("div",root,"","tabs"),box=el("div",root,"","box pz");
+let kill=[];const stopAll=()=>{kill.forEach(f=>{try{f()}catch(e){}});kill=[]};
+const T=[["🫁 Respiration",resp],["⏱️ Pomodoro",pomo],["🃏 Mémoire",memo],["🎡 Roue",roue],["🎵 Ambiance",amb],["💡 Mot du jour",mot]];
+T.forEach(t=>{const b=el("button",tabs,t[0]);b.onclick=()=>{$$("button",tabs).forEach(x=>x.classList.toggle("on",x===b));stopAll();box.textContent="";t[1](box)}});
+$$("button",tabs)[0].click();
+
+/* --- Respiration --- */
+function resp(b){el("h3",b,"Respiration guidée 4 · 4 · 6");
+ el("p",b,"Inspire 4 secondes, retiens 4 secondes, expire 6 secondes. Cinq cycles, environ 70 secondes : pratique avant un examen ou quand la tête déborde.","mut");
+ const w=el("div",b,"","brw"),c=el("div",w,"","brc"),t=el("div",c,"Prêt ?","brt");
+ const info=el("p",b,"","mut"),go=el("button",b,"▶ Commencer","p");
+ const ph=[["Inspire",4,1.5],["Retiens",4,1.5],["Expire",6,.8]];let run=false,iv=0,k=0,left=0;
+ const halt=()=>{run=false;clearInterval(iv)};kill.push(halt);
+ const reset=()=>{halt();b.textContent="";resp(b)};
+ function step(){if(!run)return;if(k>=15)return fin();const p=ph[k%3];left=p[1];c.style.transition="transform "+(reduce?.3:p[1])+"s ease-in-out";c.style.transform="scale("+p[2]+")";t.textContent=p[0]+" · "+left;info.textContent="Cycle "+(Math.floor(k/3)+1)+" sur 5"}
+ function tick(){if(!run)return;left--;const p=ph[k%3];if(left<=0){k++;step()}else t.textContent=p[0]+" · "+left}
+ function fin(){halt();c.style.transform="scale(1)";t.textContent="Bravo 🌿";info.textContent="Tu as fini tes 5 cycles. Comment te sens-tu ?";go.textContent="↺ Recommencer";go.onclick=reset;if(cap("resp",1))addXP(10);else toast("Bien joué 🌿")}
+ function start(){halt();k=0;run=true;go.textContent="⏹ Arrêter";go.onclick=reset;step();iv=setInterval(tick,1000)}
+ go.onclick=start}
+
+/* --- Pomodoro (état global : continue même si tu changes d’onglet) --- */
+const P=window.__pom=window.__pom||{mode:"work",work:25,brk:5,left:25*60,end:0,run:false,iv:0};
+const ti0=document.title;
+function pomFmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;const x=new C(),o=x.createOscillator(),g=x.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(x.destination);o.start();setTimeout(()=>{o.frequency.value=660},180);setTimeout(()=>{o.stop();x.close()},420)}catch(e){}}
+let pui=null;
+function pomTotal(){return (P.mode==="work"?P.work:P.brk)*60}
+function pomRender(){if(P.run)P.left=Math.max(0,(P.end-Date.now())/1000);if(P.run)document.title=pomFmt(P.left)+" · "+(P.mode==="work"?"Focus":"Pause");else document.title=ti0;
+ if(pui&&pui.t.isConnected){pui.t.textContent=pomFmt(P.left);pui.m.textContent=P.mode==="work"?"🎯 Concentration":"☕ Pause";const f=1-P.left/pomTotal();pui.r.style.strokeDashoffset=String(339.3*(1-Math.min(1,Math.max(0,f))));pui.go.textContent=P.run?"⏸ Pause":"▶ "+(P.left<pomTotal()?"Reprendre":"Démarrer");pui.n.textContent=E.pom+" Pomodoro"+(E.pom>1?"s":"")+" terminé"+(E.pom>1?"s":"")+" au total"}
+ if(P.run&&P.left<=0)pomDone()}
+function pomStart(){if(P.run)return;P.end=Date.now()+P.left*1000;P.run=true;clearInterval(P.iv);P.iv=setInterval(pomRender,500);pomRender()}
+function pomPause(){if(!P.run)return;P.left=Math.max(0,(P.end-Date.now())/1000);P.run=false;clearInterval(P.iv);pomRender()}
+function pomReset(){P.run=false;clearInterval(P.iv);P.left=pomTotal();pomRender()}
+function pomDone(){P.run=false;clearInterval(P.iv);beep();if(P.mode==="work"){E.pom++;save();if(cap("pom",6))addXP(25);else toast("✅ Pomodoro terminé");confetti(100,.5,.4);P.mode="brk"}else{toast("☕ Pause finie : on repart ?");P.mode="work"}P.left=pomTotal();pomRender()}
+function pomo(b){el("h3",b,"Pomodoro");el("p",b,"Travaille en blocs de concentration, puis fais une vraie pause. Le minuteur continue même si tu changes de page. Un Pomodoro terminé rapporte 25 XP (6 par jour au maximum).","mut");
+ const ch=el("div",b,"","btnrow");[[15,3],[25,5],[45,10]].forEach(([w,k])=>{const x=el("button",ch,w+" / "+k+" min","chip");x.classList.toggle("on",P.work===w);x.onclick=()=>{if(P.run)return toast("Mets d’abord en pause");P.work=w;P.brk=k;P.mode="work";P.left=w*60;$$("button",ch).forEach(y=>y.classList.toggle("on",y===x));pomRender()}});
+ const w=el("div",b,"","pomw");w.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="pbg"/><circle cx="60" cy="60" r="54" class="pfg" transform="rotate(-90 60 60)"/></svg>';
+ const m=el("div",w,"","pmo"),t=el("div",w,"","ptm");const r=w.querySelector(".pfg");r.style.strokeDasharray="339.3";
+ const bt=el("div",b,"","btnrow"),go=el("button",bt,"","p"),rs=el("button",bt,"↺ Remettre à zéro");const n=el("p",b,"","mut");
+ pui={t,m,r,go,n};go.onclick=()=>{P.run?pomPause():pomStart()};rs.onclick=pomReset;pomRender()}
+
+/* --- Mémoire --- */
+function memo(b){el("h3",b,"Jeu de mémoire");el("p",b,"Retrouve les paires mot ↔ définition du lexique. Touche deux cartes à la fois.","mut");
+ const lv=el("div",b,"","btnrow"),zone=el("div",b);
+ [[4,"Facile · 4 paires"],[6,"Moyen · 6 paires"],[8,"Difficile · 8 paires"]].forEach(([n,l])=>{el("button",lv,l).onclick=()=>play(n)});
+ function play(n){zone.textContent="";const pool=LEXI.filter(x=>x[0].length<=22&&x[1].length>=20&&x[1].length<=90);
+  const pick=sh(pool).slice(0,n),cards=sh(pick.flatMap((x,i)=>[{i,x:x[0],k:"t"},{i,x:x[1],k:"d"}]));
+  const hd=el("div",zone,"","memhd"),mv=el("span",hd,"Coups : 0"),tm=el("span",hd,"⏱ 0 s");
+  const g=el("div",zone,"","memg");let open=[],lock=false,moves=0,found=0,t0=Date.now(),iv=setInterval(()=>{tm.textContent="⏱ "+Math.round((Date.now()-t0)/1000)+" s"},1000);kill.push(()=>clearInterval(iv));
+  cards.forEach(cd=>{const c=el("button",g,"","mcard");c.setAttribute("aria-label","Carte");const i=el("div",c,"","min");el("div",i,"?","mf");const bk=el("div",i,cd.x,"mb "+cd.k);
+   c.onclick=()=>{if(lock||c.classList.contains("on")||c.classList.contains("ok"))return;c.classList.add("on");open.push([c,cd]);
+    if(open.length===2){moves++;mv.textContent="Coups : "+moves;lock=true;const [a,x]=open[0],[d,y]=open[1];
+     if(x.i===y.i){setTimeout(()=>{a.classList.add("ok");d.classList.add("ok");open=[];lock=false;found++;if(found===n)win()},350)}
+     else setTimeout(()=>{a.classList.remove("on");d.classList.remove("on");open=[];lock=false},900)}}});
+  function win(){clearInterval(iv);const s=Math.round((Date.now()-t0)/1000);confetti(140,.5,.4);const xp=Math.min(40,Math.max(10,n*8-Math.max(0,moves-n)));
+   el("p",zone,"🎉 Bravo ! "+n+" paires en "+moves+" coups et "+s+" secondes.","gain").style.fontSize="20px";
+   if(cap("mem",3))addXP(xp);else toast("Bien joué !")}}}
+
+/* --- Roue de la révision --- */
+function roue(b){el("h3",b,"La roue de la révision");el("p",b,"Tu ne sais pas par où commencer ? Laisse la roue décider.","mut");
+ const O=["Psychologie générale","Psychopathologie","Statistiques descriptives","Psychologie clinique","Sociologie","Anglais","Flashcards","Quiz","Psycho-Labs","Expériences"].filter(n=>idxOf(n)>=0),N=O.length,A=360/N,Rr=150;
+ const pt=(th,r)=>{const a=th*Math.PI/180;return [(160+r*Math.sin(a)).toFixed(1),(160-r*Math.cos(a)).toFixed(1)]};
+ let svg='<svg viewBox="0 0 320 320" aria-hidden="true">';
+ O.forEach((n,i)=>{const p0=pt(i*A,Rr),p1=pt((i+1)*A,Rr),m=pt((i+.5)*A,Rr*.66);svg+='<path d="M160 160 L'+p0.join(" ")+" A"+Rr+" "+Rr+" 0 0 1 "+p1.join(" ")+' Z" fill="hsl('+Math.round(i*360/N)+',70%,58%)" stroke="#fff" stroke-width="2"/><text x="'+m[0]+'" y="'+m[1]+'" font-size="26" text-anchor="middle" dominant-baseline="central">'+ic(n)+"</text>"});
+ svg+='<circle cx="160" cy="160" r="16" fill="#fff"/></svg>';
+ const w=el("div",b,"","whw"),wh=el("div",w,"","whl");wh.innerHTML=svg;el("div",w,"","whp");
+ const res=el("div",b,"","whr"),go=el("button",b,"🎡 Lancer la roue","p");let rot=0,busy=false;
+ go.onclick=()=>{if(busy)return;busy=true;res.textContent="";rot+=1440+Math.random()*360;wh.style.transition="transform "+(reduce?.4:4.2)+"s cubic-bezier(.12,.7,.08,1)";wh.style.transform="rotate("+rot+"deg)";
+  const to=setTimeout(()=>{busy=false;const idx=Math.floor(((360-(rot%360))%360)/A)%N,n=O[idx];res.textContent="";el("div",res,ic(n),"whe");el("b",res,n);const ob=el("button",res,"Ouvrir","p");ob.onclick=()=>ouvrirNom(n);confetti(50,.5,.5)},(reduce?.4:4.2)*1000+80);kill.push(()=>clearTimeout(to))}}
+
+/* --- Ambiance sonore (générée dans le navigateur, aucun fichier) --- */
+const AUD={ctx:null,nodes:null,g:null,mode:null,vol:.5};let pill=null;
+function noise(ctx,brown){const len=ctx.sampleRate*3,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(brown){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w*.5}return buf}
+function audStop(){if(AUD.nodes){AUD.nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}});AUD.nodes=null}AUD.mode=null;pillUp()}
+function audStart(mode){audStop();const C=window.AudioContext||window.webkitAudioContext;if(!C){toast("Ton navigateur ne gère pas le son");return}if(!AUD.ctx)AUD.ctx=new C();const ctx=AUD.ctx;if(ctx.resume)ctx.resume();
+ const src=ctx.createBufferSource();src.buffer=noise(ctx,mode==="ocean"||mode==="vent");src.loop=true;const f=ctx.createBiquadFilter(),g=ctx.createGain();g.gain.value=AUD.vol*.6;const nodes=[src,f,g];
+ if(mode==="pluie"){f.type="bandpass";f.frequency.value=3200;f.Q.value=.5}
+ else if(mode==="ocean"){f.type="lowpass";f.frequency.value=700;const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.11;lg.gain.value=AUD.vol*.25;lfo.connect(lg);lg.connect(g.gain);lfo.start();nodes.push(lfo,lg)}
+ else if(mode==="vent"){f.type="lowpass";f.frequency.value=900;const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.2;lg.gain.value=500;lfo.connect(lg);lg.connect(f.frequency);lfo.start();nodes.push(lfo,lg)}
+ else{f.type="lowpass";f.frequency.value=12000}
+ src.connect(f);f.connect(g);g.connect(ctx.destination);src.start();AUD.nodes=nodes;AUD.g=g;AUD.mode=mode;pillUp()}
+function pillUp(){if(!pill){pill=el("button",document.body,"🎵 Couper le son");pill.id="ambpill";pill.onclick=()=>{audStop();if(box.isConnected&&AUD.ui)AUD.ui()}}pill.hidden=!AUD.mode}
+function amb(b){el("h3",b,"Ambiance pour réviser");el("p",b,"Des sons générés directement dans ton navigateur (aucun téléchargement). Le son continue pendant que tu lis les cours.","mut");
+ const g=el("div",b,"","ambg");const M=[["pluie","🌧️","Pluie"],["ocean","🌊","Océan"],["vent","🍃","Vent"],["blanc","📻","Bruit blanc"]];
+ const ui=()=>$$("button",g).forEach(x=>x.classList.toggle("on",x.dataset.m===AUD.mode));AUD.ui=ui;
+ M.forEach(m=>{const x=el("button",g,"","amb");x.dataset.m=m[0];el("span",x,m[1],"ic");el("b",x,m[2]);x.onclick=()=>{if(AUD.mode===m[0])audStop();else audStart(m[0]);ui()}});
+ const r=el("label",b,"Volume ","vol");const s=el("input",r);s.type="range";s.min="5";s.max="100";s.value=String(Math.round(AUD.vol*100));s.oninput=()=>{AUD.vol=s.value/100;if(AUD.g)AUD.g.gain.value=AUD.vol*.6};ui()}
+
+/* --- Mot du jour --- */
+function mot(b){el("h3",b,"Mot du jour");el("p",b,"Un mot du lexique par jour. Touche la carte pour la retourner.","mut");
+ let k=[...day()].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7)%LEXI.length;
+ const zone=el("div",b);
+ function show(){zone.textContent="";const x=LEXI[k];const f=el("button",zone,"","flip");const i=el("div",f,"","fin"),a=el("div",i,"","ff"),c=el("div",i,"","fb");el("small",a,"💡 Mot du jour");el("b",a,x[0]);c.textContent=x[1];f.onclick=()=>f.classList.toggle("on");
+  const r=el("div",zone,"","btnrow");el("button",r,"🔀 Un autre mot").onclick=()=>{k=Math.random()*LEXI.length|0;show()};
+  const ok=el("button",r,"✅ J’ai retenu","p");ok.onclick=()=>{if(cap("mot",3))addXP(3);else toast("Bien !");ok.disabled=true};
+  el("button",r,"📖 Lexique").onclick=()=>{if(typeof gotoLex==="function")gotoLex(x[0]);else ouvrirNom("Lexique")}}
+ show()}
+})();
+
+/* ====== Effets visuels : progression de lecture, retour en haut, inclinaison 3D, ondulation, bulles ====== */
+(()=>{
+const hov=matchMedia("(hover: hover) and (pointer: fine)").matches;
+const sp=el("div",document.body);sp.id="spb";sp.setAttribute("aria-hidden","true");
+const up=el("button",document.body,"↑");up.id="upb";up.setAttribute("aria-label","Remonter en haut");up.onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+let tk=0;const onS=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement,m=h.scrollHeight-innerHeight,p=m>0?Math.min(1,scrollY/m):0;sp.style.transform="scaleX("+p.toFixed(3)+")";up.style.setProperty("--p",Math.round(p*100));up.classList.toggle("show",scrollY>500)})};
+addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);onS();
+if(reduce)return;
+["b1","b2","b3"].forEach(c=>{const d=el("div",document.body);d.className="blob "+c;d.setAttribute("aria-hidden","true")});
+if(hov){let cur=null;
+ document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".tile,.mat,.rc");if(cur&&cur!==t){cur.style.transform="";cur=null}if(!t)return;cur=t;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform="perspective(700px) rotateX("+(-y*6).toFixed(2)+"deg) rotateY("+(x*8).toFixed(2)+"deg) translateY(-3px)"},{passive:true});
+ document.addEventListener("pointerleave",()=>{if(cur){cur.style.transform="";cur=null}},true)}
+document.addEventListener("click",e=>{if(!e.detail)return;const b=e.target.closest&&e.target.closest("button.p,button.tile,button.mat,.tabs button,button.chip,.btnrow button,button.amb");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.6,d=document.createElement("span");d.className="rip";d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";if(getComputedStyle(b).position==="static")b.style.position="relative";b.style.overflow="hidden";b.append(d);setTimeout(()=>d.remove(),650)});
+})();
 
 chipUpdate();accueil();try{history.replaceState({h:1},"")}catch(e){}
 })();
